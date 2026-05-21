@@ -1,6 +1,6 @@
 {
-  "name": "BlurFPS Prototype",
-  "description": "A high-octane FPS prototype featuring CoD-style movement (slide canceling, ADS), hitscan weapon mechanics, and a 'Blur Game' social media screen-recording overlay with dynamic visual glitch and glitch feedback.",
+  "name": "Galaxy AI",
+  "description": "An ultra-premium Samsung Galaxy themed suite built for the Galaxy S26 Ultra, featuring built-in Gemini-powered Galaxy AI tools like Live Translation, Web Digest (Summarizer), Photo Remaster, and Circle to Search.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

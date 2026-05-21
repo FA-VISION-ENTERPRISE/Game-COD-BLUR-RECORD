@@ -9,8 +9,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.game.GameViewModel
-import com.example.ui.MainHubScreen
+import com.example.game.GalaxyAiViewModel
+import com.example.ui.GalaxyAiHubScreen
 import com.example.ui.theme.MyApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -23,8 +23,8 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    val gameViewModel: GameViewModel = viewModel()
-                    MainHubScreen(viewModel = gameViewModel)
+                    val aiViewModel: GalaxyAiViewModel = viewModel()
+                    GalaxyAiHubScreen(viewModel = aiViewModel)
                 }
             }
         }

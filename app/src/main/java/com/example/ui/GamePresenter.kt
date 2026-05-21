@@ -40,7 +40,7 @@ import java.util.*
 import kotlin.math.*
 
 @Composable
-fun MainHubScreen(viewModel: GameViewModel) {
+fun MainHubScreen(viewModel: GameViewModel, onExit: () -> Unit = {}) {
     var selectedTab by remember { mutableStateOf(0) } // 0: Gameplay, 1: Career, 2: SDK Scripts
 
     val navBarColor = Color(0xFF0A0A0A)
@@ -59,7 +59,7 @@ fun MainHubScreen(viewModel: GameViewModel) {
                     selected = selectedTab == 0,
                     onClick = { selectedTab = 0 },
                     icon = { Icon(Icons.Default.PlayArrow, contentDescription = "Play Match") },
-                    label = { Text("PLAY PROTO", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace) },
+                    label = { Text("PLAY PROTO", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace) },
                     colors = NavigationBarItemDefaults.colors(
                         selectedIconColor = indicatorColorHex,
                         unselectedIconColor = Color.Gray,
@@ -72,7 +72,7 @@ fun MainHubScreen(viewModel: GameViewModel) {
                     selected = selectedTab == 1,
                     onClick = { selectedTab = 1 },
                     icon = { Icon(Icons.Default.Star, contentDescription = "Career Stats") },
-                    label = { Text("CAREER ARCHIVE", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace) },
+                    label = { Text("CAREER", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace) },
                     colors = NavigationBarItemDefaults.colors(
                         selectedIconColor = Color(0xFFFF0055),
                         unselectedIconColor = Color.Gray,
@@ -85,13 +85,26 @@ fun MainHubScreen(viewModel: GameViewModel) {
                     selected = selectedTab == 2,
                     onClick = { selectedTab = 2 },
                     icon = { Icon(Icons.Default.Build, contentDescription = "Unity Architecture") },
-                    label = { Text("SDK CODE", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace) },
+                    label = { Text("SDK CODE", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace) },
                     colors = NavigationBarItemDefaults.colors(
                         selectedIconColor = Color(0xFF00E5FF),
                         unselectedIconColor = Color.Gray,
                         selectedTextColor = Color(0xFF00E5FF),
                         unselectedTextColor = Color.Gray,
                         indicatorColor = Color(0xFF00E5FF).copy(alpha = 0.15f)
+                    )
+                )
+                NavigationBarItem(
+                    selected = false,
+                    onClick = onExit,
+                    icon = { Icon(Icons.Default.ExitToApp, contentDescription = "Exit to Launcher") },
+                    label = { Text("EXIT", color = Color.Red, fontSize = 9.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace) },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = Color.Red,
+                        unselectedIconColor = Color.Red,
+                        selectedTextColor = Color.Red,
+                        unselectedTextColor = Color.Red,
+                        indicatorColor = Color.Red.copy(alpha = 0.15f)
                     )
                 )
             }
