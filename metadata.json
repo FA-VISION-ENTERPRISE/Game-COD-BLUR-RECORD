@@ -1,0 +1,6 @@
+{
+  "name": "BlurFPS Prototype",
+  "description": "A high-octane FPS prototype featuring CoD-style movement (slide canceling, ADS), hitscan weapon mechanics, and a 'Blur Game' social media screen-recording overlay with dynamic visual glitch and glitch feedback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
